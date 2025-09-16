@@ -142,7 +142,7 @@ fun ListaTarefa(navController: NavController) {
                                                 navController.navigate("ListaTarefa")
                                             }
                                         ) {
-                                            Icon(Icons.Default.Delete, contentDescription = "Deletar", tint = Color.Red)
+                                            Icon(Icons.Default.Delete, contentDescription = "DeletarTudo", tint = Color.Red)
                                         }
                                         IconButton(
                                             onClick = {
