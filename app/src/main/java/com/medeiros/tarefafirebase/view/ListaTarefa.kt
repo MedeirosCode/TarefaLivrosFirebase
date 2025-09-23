@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.medeiros.tarefafirebase.datasource.Authentication
 import com.medeiros.tarefafirebase.datasource.DataSource
 import com.medeiros.tarefafirebase.ui.theme.Purple400
 import com.medeiros.tarefafirebase.ui.theme.WHITE
@@ -31,6 +33,8 @@ fun ListaTarefa(navController: NavController) {
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
+    val Auth = Authentication()
+
     LaunchedEffect(Unit) {
         dataSource.listarTarefas(
             onResult = { tarefas -> listaTarefas = tarefas },
@@ -42,21 +46,40 @@ fun ListaTarefa(navController: NavController) {
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text("📚 Menu",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(16.dp)
-                )
-                HorizontalDivider()
                 NavigationDrawerItem(
-                    label = { Text("Cadastrar Livro") },
+                    label = { Text("Usuário", fontWeight = FontWeight.Bold) },
                     selected = false,
-                    onClick = { navController.navigate("CadastroTarefa") }
+                    onClick = { }
                 )
                 NavigationDrawerItem(
-                    label = { Text("Lista de Livros") },
-                    selected = true,
+                    label = { Text(Auth.user?.email.toString()) },
+                    selected = false,
+                    onClick = { }
+                )
+                NavigationDrawerItem(
+                    label = { Text( "Logout") },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "")} ,
+                    onClick = {
+                        Auth.logout()
+                        navController.navigate("Login")
+                    }
+                )
+
+                HorizontalDivider()
+                Text("Menu de Opções", modifier = Modifier.padding(16.dp), fontWeight = FontWeight.Bold)
+
+                NavigationDrawerItem(
+                    label = { Text(text = "Lista de Tarefas") },
+                    selected = false,
                     onClick = { navController.navigate("ListaTarefa") }
                 )
+                NavigationDrawerItem(
+                    label = { Text(text = "Cadastrar Tarefas") },
+                    selected = false,
+                    onClick = { navController.navigate("CadastroTarefa")}
+                )
+                // ...other drawer items
             }
         }
     ) {
